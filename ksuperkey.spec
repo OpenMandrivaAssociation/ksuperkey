@@ -31,7 +31,8 @@ It was forked from xcape by Albin Olsson: https://github.com/alols/xcape
 %setup -q
 
 %build
-%make
+%set_build_flags
+%make_build
 
 %install
 %make_install PREFIX=%{_prefix}
