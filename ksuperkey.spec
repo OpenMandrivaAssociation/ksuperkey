@@ -1,14 +1,12 @@
 Name:		ksuperkey
 Summary:	A service to an open application launcher in KDE with Super key
-Version:	0.3
-Release:	2
+Version:	0.4
+Release:	1
 Group:		Graphical desktop/KDE
 License:	GPLv3+
-# And also https://github.com/hanschen/ksuperkey
-Url:		https://kde-apps.org/content/show.php/ksuperkey?content=154569
-Source:		http://kde-apps.org/CONTENT/content-files/154569-%{name}-%{version}.tar.gz
+Url:		https://github.com/hanschen/ksuperkey
+Source:		https://github.com/hanschen/ksuperkey/archive/v%{version}/%{name}-%{version}.tar.gz
 BuildRequires:	make
-BuildRequires:	kde4-macros
 BuildRequires:	pkgconfig(x11)
 BuildRequires:	pkgconfig(xtst)
 
@@ -22,8 +20,10 @@ KSuperKey is a small application that runs in the background as a daemon.
 It was forked from xcape by Albin Olsson: https://github.com/alols/xcape
 
 %files
-%{_kde_bindir}/%{name}
-%{_kde_autostart}/%{name}.desktop
+%license LICENSE
+%doc README.md
+%{_bindir}/%{name}
+%{_datadir}/autostart/%{name}.desktop
 
 #------------------------------------------------------------------------------
 
@@ -31,22 +31,9 @@ It was forked from xcape by Albin Olsson: https://github.com/alols/xcape
 %setup -q
 
 %build
-%setup_compile_flags
 %make
 
 %install
-%makeinstall_std
-
-# Autostart service code, from git (should be removed when 0.4 is released)
-mkdir -p %{buildroot}%{_kde_autostart}
-cat > %{buildroot}%{_kde_autostart}/%{name}.desktop << EOF
-[Desktop Entry]
-Exec=ksuperkey
-X-DBUS-StartupType=none
-Name=ksuperkey
-Type=Service
-X-KDE-StartupNotify=false
-OnlyShowIn=KDE;
-X-KDE-autostart-phase=2
-EOF
+%make_install PREFIX=%{_prefix}
+install -D -m 644 %{name}.desktop %{buildroot}%{_datadir}/autostart/%{name}.desktop
 
